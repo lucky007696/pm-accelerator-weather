@@ -1,0 +1,21 @@
+# Full-Stack Weather Dashboard - PM Accelerator Assessment
+
+A full-stack weather application built with React, Node.js, and MongoDB. This application allows users to search for current weather conditions, view a 5-day forecast, and log their search history using a custom CRUD API.
+
+## Features
+* **Dynamic Weather API Integration:** Fetches real-time weather and forecast data via OpenWeather API.
+* **Interactive UI:** Embedded Google Maps integration and current location Geolocation support.
+* **Full CRUD Backend:** Node.js/Express server that logs all search history to MongoDB Atlas.
+* **Data Export:** One-click CSV export functionality for all historical database records.
+
+## Tech Stack
+* **Frontend:** React.js, Vite, Axios
+* **Backend:** Node.js, Express.js
+* **Database:** MongoDB Atlas, Mongoose
+* **Tools:** json2csv for data formatting
+
+## Setup Instructions
+1. Clone the repository.
+2. Run `npm install` in both the `frontend` and `backend` directories.
+3. Create a `.env` file in the backend with `PORT=5000`, `MONGO_URI=<your-uri>`, and `OPENWEATHER_API_KEY=<your-key>`.
+4. Run `npm run dev` in the frontend and `node server.js` in the backend.
