@@ -1,199 +1,210 @@
 
-# Full-Stack Weather Dashboard - PM Accelerator Technical Assessment
+# Full-Stack Weather Dashboard
 
-A responsive full-stack weather application engineered with a React frontend and a Python backend utilizing MongoDB Atlas for data persistence. This application allows users to query current atmospheric data, display a structured 5-day forecast layout, handle API communication constraints dynamically, manage full CRUD operations on historical search criteria, and export structured data logs.
+A weather application with a **React frontend** and **Python Flask backend** that fetches real-time weather data and stores search history in MongoDB.
 
+---
 
-## Technical Architecture & Core System Features
+## What It Does
 
-### 1. Client Architecture (Frontend)
-* **Dynamic Data Aggregation:** Fetches real-time weather metrics and localized coordinate forecasts using the OpenWeather API via organized `Axios` request configurations.
-* **Interactive Geolocation Service:** Integrates native HTML5 Geolocation hooks (`navigator.geolocation`) to identify precise user coordinates for instant regional search parameters.
-* **Robust Boundary Layouts:** Developed with responsive flexbox and grid components ensuring programmatic viewport adaptation across standard smartphone, tablet, and desktop breakpoints.
-* **Graceful User Fail-safes:** Intercepts invalid searches or localized API mapping constraints (e.g., regional anomalies or empty strings) by parsing incoming HTTP status codes and throwing localized UI error notifications rather than terminating script processes.
+- 🌍 **Search weather** by city name
+- 📍 **Auto-detect location** using geolocation  
+- 🗓️ **View 5-day forecast** with current conditions
+- 💾 **Save search history** to database
+- 📥 **Export data** as CSV
+- ❌ **Error handling** for invalid searches
 
-### 2. Server & Data Architecture (Backend)
-* **RESTful API Pipeline:** Engineered a structured Python Flask microservice server communicating over serialized JSON requests to execute operational application commands.
-* **Data Persistence Engine:** Integrated a NoSQL layer using MongoDB Atlas and the `pymongo` driver to retain data records under explicit date ranges.
-* **Algorithmic Verification Validation:** Includes strict comparison controls verifying that user-provided `startDate` conditions do not precede `endDate` timelines.
-* **Native CSV Serialization Engine:** Built an extraction endpoint using internal Python data buffers (`StringIO`) to automatically format, clean, and pipe binary records into downloadable CSV strings.
+---
 
+## Tech Stack
 
-## Core System Technology Stack
+| Layer | Technologies |
+|-------|--------------|
+| **Frontend** | React, Vite, Axios |
+| **Backend** | Python 3.10+, Flask |
+| **Database** | MongoDB Atlas |
+| **APIs** | OpenWeather API |
 
-* **Frontend Layer:** React.js, Vite Build Tool, Axios Client HTTP Library
-* **Backend Layer:** Python 3.x, Flask Micro-framework, Python-Dotenv, Native Requests Library
-* **Persistence Layer:** MongoDB Atlas (NoSQL Cloud Database Cluster)
-* **Data Layout Formatting:** Native Python `csv` and `io` compilation drivers
+---
 
+## 🛠️ Prerequisites
 
-## Local Setup and Installation Instructions
+- **Python:** 3.10+
+- **Node.js:** 18.x+ (includes npm)
+- **Git** and GitHub account
+- **MongoDB Atlas:** Active cluster with connection string
+- **OpenWeather API Key:** Free tier from [openweathermap.org](https://openweathermap.org/api)
 
-To successfully deploy and run this application within a localized workspace development environment, complete the following steps across two active terminal segments:
+---
 
-### 1. General Repository Cloning
-Clone the primary directory containing both independent workspace segments:
+## Quick Start
+
+### Step 1: Clone the Repository
+
 ```bash
-git clone [https://github.com/lucky007696/pm-accelerator-weather.git](https://github.com/lucky007696/pm-accelerator-weather.git)
+git clone https://github.com/lucky007696/pm-accelerator-weather.git
 cd pm-accelerator-weather
+```
 
-
-## ⚡ **HOW TO RUN THE PROJECT** ⚡
-
-### 🔴 **TERMINAL 1: BACKEND SETUP & EXECUTION**
-
-Navigate to the root backend architecture folder, build the Python execution isolation matrix, install required dependencies, and launch the service worker.
-
-**Open a terminal instance and run:**
+### Step 2: Backend Setup (Terminal 1)
 
 ```bash
-# Enter target folder
 cd backend
 
-# Create isolated Python Virtual Environment
+# Create and activate virtual environment (Windows)
 python -m venv env
-
-# Activate the virtual environment context (Windows PowerShell execution)
 .\env\Scripts\activate
 
-# Alternative activation commands based on terminal architecture:
-# Git Bash / Linux / macOS: source env/bin/activate
-# Windows CMD: .\env\Scripts\activate.bat
+# For Mac/Linux:
+# source env/bin/activate
 
-# Install all mandatory packages mapped in the allocation file
+# Install dependencies
 pip install -r requirements.txt
 ```
 
-#### 📝 **Environment Variable Setup (.env)**
-Create a persistent `.env` variable file inside the `/backend` folder directory path and configure the accurate access credentials:
+Create `.env` file in `/backend` folder:
 
 ```env
 PORT=5000
 MONGO_URI=your_mongodb_connection_string_here
-OPENWEATHER_API_KEY=your_secured_openweather_api_key_here
+OPENWEATHER_API_KEY=your_api_key_here
 ```
 
-#### ▶️ **Start the Backend Server:**
+Start the backend server:
 
 ```bash
 python app.py
 ```
 
-✅ **The server will successfully bind, indicating active listening across local proxy environment:** `http://127.0.0.1:5000`
+✅ Server runs at: **http://127.0.0.1:5000**
 
+---
 
-### 🟢 **TERMINAL 2: FRONTEND CLIENT SETUP & EXECUTION**
-
-Initialize the client runtime server layer to interface cleanly against the localized Python server ports.
-
-**Open a separate terminal instance and run:**
+### Step 3: Frontend Setup (Terminal 2)
 
 ```bash
-# Enter target folder from repository root
 cd frontend
 
-# Install all design and runtime node modules packages
+# Install dependencies
 npm install
 
-# Run the local Vite dev configuration compiler loop
+# Start dev server
 npm run dev
 ```
 
-
-### 📌 **IMPORTANT:** 
-Keep **BOTH terminals running simultaneously** — Backend on port 5000 and Frontend dev server must stay active for the application to work properly.
-
-
-## 📊 **Fully Restructured RESTful API Breakdown**
-
-| **HTTP Protocol Method** | **Endpoint Target** | **Scope and Processing Output** |
-|:---:|:---:|:---|
-| **POST** | `/api/weather` | Validates search inputs, queries OpenWeather, saves to MongoDB, and returns current/5-day forecast data. |
-| **GET** | `/api/weather/history` | Retrieves all logged search records from the database, sorted chronologically. |
-| **PUT** | `/api/weather/<id>` | Updates the location string for a specific historical database record. |
-| **DELETE** | `/api/weather/<id>` | Deletes the specific entry matching the target `id` from the database. |
-| **GET** | `/api/weather/export` | Compiles raw database data and triggers an automatic CSV file download. |
----
-
-## 🎓 **Submission Candidate Credentials**
-
-- **Candidate Profile:** Lakshmi Narayana Gudi
-- **Applied Position:** Full-Stack AI Engineer Intern Assessment Track
-- **Target Organization:** PM Accelerator
-
-- *About PM Accelerator:* PM Accelerator is a leading international development hub specializing in high-growth AI technical solutions, offering robust educational programs and mentorship blueprints directed by industry leads coming from premier tier firms including Google, Meta, Apple, and Nvidia.
+✅ Frontend runs at: **http://localhost:5173**
 
 ---
 
-## 🛠️ System Requirements & Recommended Versions
+### ⚠️ Important
 
-- **Python:** 3.10 or newer
-- **Node.js:** 18.x or newer (includes `npm`)
-- **MongoDB Atlas:** Active cluster or connection string
-- **OS:** Windows / macOS / Linux (commands below assume Windows PowerShell where noted)
-
-Ensure `python`, `pip`, `node`, and `npm` are available in your PATH before starting.
+**Keep BOTH terminals open** while developing. The app needs both the backend (port 5000) and frontend (port 5173) running.
 
 ---
 
-## ▶️ Example API Usage (curl)
+## API Endpoints
 
-- Create a weather search (POST):
+| Method | Endpoint | What it does |
+|--------|----------|-------------|
+| **POST** | `/api/weather` | Search for weather and save to database |
+| **GET** | `/api/weather/history` | Get all saved searches |
+| **PUT** | `/api/weather/<id>` | Update a saved search |
+| **DELETE** | `/api/weather/<id>` | Delete a saved search |
+| **GET** | `/api/weather/export` | Download all searches as CSV |
 
+### Example API Calls
+
+**Search for weather:**
 ```bash
 curl -X POST http://127.0.0.1:5000/api/weather \
-	-H "Content-Type: application/json" \
-	-d '{"q":"London"}'
+  -H "Content-Type: application/json" \
+  -d '{"q":"London"}'
 ```
 
-- Get search history (GET):
-
+**Get search history:**
 ```bash
 curl http://127.0.0.1:5000/api/weather/history
 ```
 
-- Export CSV (GET):
-
+**Download as CSV:**
 ```bash
 curl -OJ http://127.0.0.1:5000/api/weather/export
 ```
 
 ---
 
-## 🔧 CORS / Dev Proxy Notes
+## Troubleshooting
 
-- If the frontend (Vite) is served from `http://localhost:5173` and you see CORS errors, enable CORS in the Flask backend. Example install and minimal usage:
+| Problem | Solution |
+|---------|----------|
+| Port 5000 already in use | Change `PORT` in `.env` to another port (5001, 5002, etc.) |
+| `ModuleNotFoundError` | Run `python -m pip install --upgrade pip` then `pip install -r requirements.txt` |
+| `npm install` fails on Windows | Run PowerShell as Administrator or use WSL/Git Bash |
+| CORS errors | Enable CORS in `backend/app.py` (see below) |
+| `.env` file not found | Create it manually in the `/backend` folder |
 
-```bash
-pip install -r requirements.txt  # ensure flask-cors is included
-```
+### Fix CORS Errors
 
-In `app.py` (backend), add:
+If frontend can't talk to backend, add this to `backend/app.py`:
 
 ```python
 from flask_cors import CORS
+
 app = Flask(__name__)
-CORS(app, origins=["http://localhost:5173"])  # adjust origin as needed
+CORS(app, origins=["http://localhost:5173"])
 ```
 
-- Alternatively configure a dev proxy in `vite.config.js` to forward `/api` to `http://127.0.0.1:5000`.
+---
+
+## File Structure
+
+```
+pm-accelerator-weather/
+├── backend/
+│   ├── app.py              # Flask server
+│   ├── requirements.txt    # Python dependencies
+│   └── .env               # Your secrets (don't commit!)
+│
+├── frontend/
+│   ├── src/
+│   │   ├── App.jsx        # Main React component
+│   │   └── main.jsx       # Entry point
+│   ├── package.json       # npm dependencies
+│   └── vite.config.js     # Vite config
+│
+├── readme                 # This file
+└── .gitignore            # What to exclude from git
+```
 
 ---
 
-## 🩺 Troubleshooting & Tips
+## Security Notes
 
-- Add `.env` to `.gitignore` and never commit secrets to git.
-- If `pip install -r requirements.txt` fails, upgrade `pip` with `python -m pip install --upgrade pip`.
-- If `npm install` fails on Windows, try running PowerShell as Administrator or use WSL/Git Bash.
-- If ports 5000 or Vite's port are in use, either stop the conflicting service or change `PORT` in `.env` and the Vite dev server port.
-- Virtual environment activation (PowerShell): `.
-env\Scripts\Activate.ps1` or `.
-env\Scripts\activate` depending on shell.
+- **Never commit `.env`** — it contains your API keys and database credentials
+- Use `.gitignore` to prevent accidental uploads
+- Generate a new API key if accidentally exposed
 
 ---
 
-If you'd like, I can also:
-- add the `CORS` change to `backend/app.py` (if you want me to modify files),
-- create a `.gitignore` entry for `.env`, or
-- add a `proxy` section in `frontend/vite.config.js`.
+## 🎓 Project Info
+
+**Candidate:** Lakshmi Narayana Gudi  
+**Position:** Full-Stack AI Engineer Intern Assessment  
+**Organization:** PM Accelerator
+
+PM Accelerator is a leading development hub for AI solutions with mentorship from engineers at Google, Meta, Apple, and Nvidia.
+
+---
+
+## Need Help?
+
+1. Check the **Troubleshooting** section above
+2. Ensure both servers are running (`python app.py` and `npm run dev`)
+3. Check your `.env` file has correct values
+4. Verify MongoDB connection string is valid
+5. Make sure OpenWeather API key is active
+
+---
+
+Happy coding! 🚀
 
