@@ -1,2 +1,65 @@
-node_modules/
+# 🔐 Environment Variables & Secrets
 .env
+.env.local
+.env.*.local
+
+# 📦 Frontend Dependencies (Node)
+node_modules/
+package-lock.json
+yarn.lock
+
+# 🐍 Python Virtual Environment
+env/
+venv/
+ENV/
+*.egg-info/
+dist/
+build/
+
+# 🐍 Python Cache & Bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# 🛠️ IDE & Editor Files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# 📊 MongoDB & Database Files
+*.db
+*.sqlite
+*.sqlite3
+
+# 📝 Logs
+*.log
+logs/
+
+# 🎯 OS-Specific Files
+.DS_Store
+Thumbs.db
+*.exe
+*.dll
+
+# 🏗️ Build Outputs
+/dist/
+/build/
+.next/
+
+# 🧪 Test Coverage
+.coverage
+htmlcov/
+.pytest_cache/
+
+# 📦 Dependency Lock Files (optional)
+poetry.lock
+
+# 💾 Temporary Files
+*.tmp
+*.bak
