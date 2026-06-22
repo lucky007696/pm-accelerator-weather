@@ -65,9 +65,7 @@ function App() {
       });
 
       setWeatherData(response.data.data);
-      if (response.data.warning) {
-        setWarning(response.data.warning);
-      }
+      setWarning(response.data.warning || '');
       if (response.data.forecast) {
         setForecast(response.data.forecast);
       }

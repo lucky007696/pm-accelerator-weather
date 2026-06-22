@@ -90,13 +90,15 @@ def create_weather():
         new_log['_id'] = str(result.inserted_id)
 
         warning_msg = "Showing maximum available 5-day forecast (API Provider Limit)."
-
-        return jsonify({
+        response_payload = {
             "message": "Weather logged successfully",
             "data": new_log,
-            "forecast": daily_forecast,
-            "warning": warning_msg
-        }), 201
+            "forecast": daily_forecast
+        }
+        if total_days > 5:
+            response_payload["warning"] = warning_msg
+
+        return jsonify(response_payload), 201
 
     except Exception as e:
         return jsonify({"error": "Server or API error."}), 500
