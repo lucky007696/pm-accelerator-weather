@@ -10,6 +10,7 @@ function App() {
   const [forecast, setForecast] = useState([]); 
   const [history, setHistory] = useState([]);
   const [error, setError] = useState('');
+  const [warning, setWarning] = useState('');
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
@@ -51,6 +52,7 @@ function App() {
   const handleSearch = async (e) => {
     e.preventDefault();
     setError('');
+    setWarning('');
     setWeatherData(null);
     setForecast([]);
     setLoading(true);
@@ -63,6 +65,9 @@ function App() {
       });
 
       setWeatherData(response.data.data);
+      if (response.data.warning) {
+        setWarning(response.data.warning);
+      }
       if (response.data.forecast) {
         setForecast(response.data.forecast);
       }
@@ -107,7 +112,7 @@ function App() {
 
       <main style={styles.mainGrid}>
         <div style={styles.card}>
-          <h2>Check Weather & Log Data</h2>
+          <h2 style={styles.sectionTitle}>Check Weather & Log Data</h2>
           <form onSubmit={handleSearch} style={styles.form}>
             <div style={{ display: 'flex', gap: '10px' }}>
               <input 
@@ -139,6 +144,12 @@ function App() {
           </form>
 
           {error && <div style={styles.errorBox}><FaExclamationTriangle /> {error}</div>}
+
+          {warning && (
+            <div style={styles.warningBox}>
+              <FaExclamationTriangle /> {warning}
+            </div>
+          )}
 
           {weatherData && (
             <div style={styles.successBox}>
@@ -179,7 +190,7 @@ function App() {
 
         <div style={styles.card}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '15px' }}>
-            <h2>Database History (CRUD)</h2>
+            <h2 style={styles.sectionTitle}>Database History (CRUD)</h2>
             <a href="http://localhost:5000/api/weather/export" download style={styles.exportBtn}>
               Export to CSV
             </a>
@@ -213,28 +224,30 @@ function App() {
 }
 
 const styles = {
-  container: { fontFamily: 'system-ui, sans-serif', backgroundColor: '#f4f7f6', minHeight: '100vh', padding: '20px' },
-  header: { textAlign: 'center', marginBottom: '30px', padding: '20px', backgroundColor: '#2c3e50', color: 'white', borderRadius: '8px' },
-  candidateText: { fontSize: '1.2rem', margin: '10px 0' },
-  descriptionText: { fontSize: '0.9rem', maxWidth: '800px', margin: '0 auto', color: '#bdc3c7' },
+  container: { fontFamily: 'system-ui, sans-serif', backgroundColor: '#e6edf0', minHeight: '100vh', padding: '20px' },
+  header: { textAlign: 'center', marginBottom: '30px', padding: '20px', backgroundColor: '#33475b', color: '#f8fbff', borderRadius: '8px' },
+  candidateText: { fontSize: '1.2rem', margin: '10px 0', color: '#f0f4f8' },
+  descriptionText: { fontSize: '0.9rem', maxWidth: '800px', margin: '0 auto', color: '#c3d0dc' },
   mainGrid: { display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '20px', maxWidth: '1000px', margin: '0 auto' },
-  card: { backgroundColor: 'white', padding: '25px', borderRadius: '8px', boxShadow: '0 4px 6px rgba(0,0,0,0.1)' },
+  card: { backgroundColor: '#f2f6f8', padding: '25px', borderRadius: '8px', boxShadow: '0 4px 12px rgba(0,0,0,0.08)' },
   form: { display: 'flex', flexDirection: 'column', gap: '15px' },
-  input: { padding: '10px', fontSize: '1rem', borderRadius: '5px', border: '1px solid #ccc', boxSizing: 'border-box' },
-  geoButton: { padding: '10px 15px', backgroundColor: '#e67e22', color: 'white', border: 'none', borderRadius: '5px', cursor: 'pointer' },
+  input: { padding: '10px', fontSize: '1rem', borderRadius: '5px', border: '1px solid #b8c6ce', backgroundColor: '#eef4f7', boxSizing: 'border-box', color: '#2f3f4d' },
+  geoButton: { padding: '10px 15px', backgroundColor: '#ba6e35', color: 'white', border: 'none', borderRadius: '5px', cursor: 'pointer' },
   dateRow: { display: 'flex', gap: '15px' },
   dateInputWrapper: { flex: 1 },
-  label: { display: 'block', fontSize: '0.85rem', marginBottom: '5px', fontWeight: 'bold' },
-  button: { padding: '12px', fontSize: '1rem', backgroundColor: '#3498db', color: 'white', border: 'none', borderRadius: '5px', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px' },
-  errorBox: { marginTop: '20px', padding: '15px', backgroundColor: '#fadbd8', color: '#c0392b', borderRadius: '5px', display: 'flex', alignItems: 'center', gap: '10px' },
-  successBox: { marginTop: '20px', padding: '15px', backgroundColor: '#d5f5e3', color: '#27ae60', borderRadius: '5px' },
+  label: { display: 'block', fontSize: '0.85rem', marginBottom: '5px', fontWeight: 'bold', color: '#3c4f5f' },
+  button: { padding: '12px', fontSize: '1rem', backgroundColor: '#4a82a8', color: 'white', border: 'none', borderRadius: '5px', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px' },
+  errorBox: { marginTop: '20px', padding: '15px', backgroundColor: '#f6d7d7', color: '#a33b3b', borderRadius: '5px', display: 'flex', alignItems: 'center', gap: '10px' },
+  warningBox: { marginTop: '20px', padding: '15px', backgroundColor: '#fff3cd', color: '#856404', borderRadius: '5px', display: 'flex', alignItems: 'center', gap: '10px', borderLeft: '4px solid #ffc107', fontWeight: '500' },
+  successBox: { marginTop: '20px', padding: '15px', backgroundColor: '#dbe8dd', color: '#20663d', borderRadius: '5px' },
   historyList: { maxHeight: '400px', overflowY: 'auto', paddingRight: '5px' },
-  historyItem: { display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '15px', borderBottom: '1px solid #eee' },
-  updateBtn: { backgroundColor: '#f39c12', color: 'white', border: 'none', padding: '8px 12px', borderRadius: '5px', cursor: 'pointer' },
-  deleteBtn: { backgroundColor: '#e74c3c', color: 'white', border: 'none', padding: '8px 12px', borderRadius: '5px', cursor: 'pointer' },
+  historyItem: { display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '15px', borderBottom: '1px solid #d7dee3' },
+  updateBtn: { backgroundColor: '#9b7f3f', color: 'white', border: 'none', padding: '8px 12px', borderRadius: '5px', cursor: 'pointer' },
+  deleteBtn: { backgroundColor: '#b54848', color: 'white', border: 'none', padding: '8px 12px', borderRadius: '5px', cursor: 'pointer' },
   forecastGrid: { display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(80px, 1fr))', gap: '10px', marginTop: '10px' },
-  forecastCard: { backgroundColor: '#f8f9fa', border: '1px solid #e1e8ed', borderRadius: '6px', padding: '10px', textAlign: 'center' },
-  exportBtn: { backgroundColor: '#27ae60', color: 'white', textDecoration: 'none', padding: '8px 12px', borderRadius: '5px', fontSize: '0.85rem', fontWeight: 'bold' }
+  forecastCard: { backgroundColor: '#e9eff2', border: '1px solid #c9d7e0', borderRadius: '6px', padding: '10px', textAlign: 'center' },
+  exportBtn: { backgroundColor: '#4f7e63', color: 'white', textDecoration: 'none', padding: '8px 12px', borderRadius: '5px', fontSize: '0.85rem', fontWeight: 'bold' },
+  sectionTitle: { color: '#22303d', fontWeight: 700, margin: 0 }
 };
 
 export default App;
